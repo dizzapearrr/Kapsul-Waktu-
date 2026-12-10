@@ -1,0 +1,2714 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kapsul Waktu Citra's — Surat untuk Masa Depan</title>
+
+    <!-- Google Fonts: Fraunces (serif judul), Caveat (handwriting isi surat), DM Sans (UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              krem: '#FFF8F0',
+              pinkPastel: '#FFB5C5',
+              biruLangit: '#A8D8EA',
+              lavender: '#CDB4DB',
+              kuningMentega: '#FFE9A8',
+              cokelatTua: '#4A3B3B',
+            },
+            fontFamily: {
+              serif: ['"Fraunces"', '"Playfair Display"', 'Georgia', 'serif'],
+              hand: ['"Caveat"', '"Nanum Pen Script"', 'cursive'],
+              sans: ['"DM Sans"', '"Poppins"', 'system-ui', 'sans-serif'],
+            },
+            boxShadow: {
+              soft: '0 10px 30px -10px rgba(74, 59, 59, 0.12)',
+              capsule: '0 14px 28px -8px rgba(74, 59, 59, 0.22)',
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      body {
+        font-family: 'DM Sans', 'Poppins', system-ui, sans-serif;
+        background-color: #FFF8F0;
+        color: #4A3B3B;
+        overflow-x: hidden;
+      }
+
+      .dark body {
+        background-color: #211A24;
+        color: #F6EDE4;
+      }
+
+      /* Efek garis kertas halus */
+      .paper-lined {
+        background-image: linear-gradient(transparent 31px, rgba(74, 59, 59, 0.08) 32px);
+        background-size: 100% 32px;
+        line-height: 32px;
+      }
+
+      .dark .paper-lined {
+        background-image: linear-gradient(transparent 31px, rgba(255, 248, 240, 0.09) 32px);
+      }
+
+      /* Tekstur grain vintage */
+      .grain-overlay {
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.045'/%3E%3C/svg%3E");
+      }
+
+      /* Gaya cetak PDF */
+      @media print {
+        body * {
+          visibility: hidden;
+        }
+        #printable-letter,
+        #printable-letter * {
+          visibility: visible;
+        }
+        #printable-letter {
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 100%;
+          box-shadow: none !important;
+          margin: 0 !important;
+        }
+        .no-print {
+          display: none !important;
+        }
+      }
+    </style>
+
+    <!-- React 18, Framer Motion, dan Babel Standalone -->
+    <script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/framer-motion@11.11.17/dist/framer-motion.js"></script>
+    <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+  </head>
+  <body class="antialiased selection:bg-pinkPastel/40 selection:text-cokelatTua">
+    <div id="root"></div>
+
+    <script type="text/babel">
+      const { useState, useEffect, useMemo } = React;
+      const { motion, AnimatePresence } = window.Motion;
+
+      // ================== KONSTANTA TEMA ==================
+      const CAPSULE_COLORS = [
+        {
+          id: 'pink-putih',
+          label: 'Pink & Putih',
+          top: '#FFB5C5',
+          topShadow: '#EC8FA4',
+          bottom: '#FFF8F2',
+          bottomShadow: '#EADCD2',
+          ring: '#F69BB0',
+        },
+        {
+          id: 'biru-kuning',
+          label: 'Biru & Kuning',
+          top: '#A8D8EA',
+          topShadow: '#7BBCD6',
+          bottom: '#FFE9A8',
+          bottomShadow: '#EAD082',
+          ring: '#8AC5DC',
+        },
+        {
+          id: 'mint-krem',
+          label: 'Mint & Krem',
+          top: '#B5EAD7',
+          topShadow: '#85CFAF',
+          bottom: '#FFF5E1',
+          bottomShadow: '#E8DAC0',
+          ring: '#93D9BE',
+        },
+        {
+          id: 'ungu-perak',
+          label: 'Ungu & Perak',
+          top: '#CDB4DB',
+          topShadow: '#A989BD',
+          bottom: '#EFEFF5',
+          bottomShadow: '#D5D4E0',
+          ring: '#B699CA',
+        },
+      ];
+
+      const CAPSULE_STICKERS = [
+        { id: 'bintang', label: 'Bintang', symbol: '✨' },
+        { id: 'hati', label: 'Hati', symbol: '💖' },
+        { id: 'bulan', label: 'Bulan', symbol: '🌙' },
+        { id: 'polos', label: 'Polos', symbol: '' },
+      ];
+
+      const PAPER_STYLES = [
+        {
+          id: 'krem',
+          label: 'Krem Klasik',
+          bgClass: 'bg-[#FFFDF7] dark:bg-[#2F262A]',
+          borderClass: 'border-[#EADBC8] dark:border-[#4B3C43]',
+          textClass: 'text-[#4A3B3B] dark:text-[#F5EAE2]',
+          accentHex: '#D4A373',
+          canvasBg: '#FFFDF7',
+          canvasBorder: '#EADBC8',
+          canvasLine: 'rgba(74, 59, 59, 0.08)',
+        },
+        {
+          id: 'pastel-pink',
+          label: 'Pastel Pink',
+          bgClass: 'bg-[#FFF2F5] dark:bg-[#36252E]',
+          borderClass: 'border-[#F7CED8] dark:border-[#563A48]',
+          textClass: 'text-[#4A3B3B] dark:text-[#F8E9EE]',
+          accentHex: '#E98FA4',
+          canvasBg: '#FFF2F5',
+          canvasBorder: '#F7CED8',
+          canvasLine: 'rgba(233, 143, 164, 0.14)',
+        },
+        {
+          id: 'biru-langit',
+          label: 'Biru Langit',
+          bgClass: 'bg-[#F2FAFD] dark:bg-[#243038]',
+          borderClass: 'border-[#C9E6F2] dark:border-[#394D59]',
+          textClass: 'text-[#3D404A] dark:text-[#E8F3F8]',
+          accentHex: '#76B7D1',
+          canvasBg: '#F2FAFD',
+          canvasBorder: '#C9E6F2',
+          canvasLine: 'rgba(118, 183, 209, 0.14)',
+        },
+        {
+          id: 'vintage',
+          label: 'Vintage Hangat',
+          bgClass: 'bg-[#F8EEDB] dark:bg-[#332A23]',
+          borderClass: 'border-[#DFCCA9] dark:border-[#524337]',
+          textClass: 'text-[#4A3B3B] dark:text-[#F3E7D6]',
+          accentHex: '#B78C56',
+          canvasBg: '#F8EEDB',
+          canvasBorder: '#DFCCA9',
+          canvasLine: 'rgba(183, 140, 86, 0.14)',
+        },
+      ];
+
+      const MOOD_OPTIONS = [
+        { id: 'harap', emoji: '🌸', label: 'Penuh Harap' },
+        { id: 'semangat', emoji: '✨', label: 'Semangat' },
+        { id: 'terharu', emoji: '🥺', label: 'Terharu' },
+        { id: 'tenang', emoji: '🌿', label: 'Tenang' },
+        { id: 'rindu', emoji: '💌', label: 'Rindu' },
+        { id: 'bahagia', emoji: '🎉', label: 'Bahagia' },
+        { id: 'reflektif', emoji: '🌙', label: 'Reflektif' },
+      ];
+
+      const TIME_PRESETS = [
+        { id: '1w', label: '1 Minggu', type: 'days', value: 7 },
+        { id: '1m', label: '1 Bulan', type: 'months', value: 1 },
+        { id: '6m', label: '6 Bulan', type: 'months', value: 6 },
+        { id: '1y', label: '1 Tahun', type: 'years', value: 1 },
+        { id: '5y', label: '5 Tahun', type: 'years', value: 5 },
+      ];
+
+      // ================== UTILITAS STORAGE (TRY/CATCH) ==================
+      const CAPSULES_KEY = 'kapsul_waktu_capsules_v1';
+      const DRAFT_KEY = 'kapsul_waktu_draft_v1';
+      const THEME_KEY = 'kapsul_waktu_theme_v1';
+
+      function loadCapsules() {
+        try {
+          const raw = window.localStorage.getItem(CAPSULES_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+          return parsed.filter((item) => item && typeof item.id === 'string' && typeof item.unlockAt === 'number');
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function saveCapsules(capsules) {
+        try {
+          window.localStorage.setItem(CAPSULES_KEY, JSON.stringify(capsules));
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function loadDraft() {
+        try {
+          const raw = window.localStorage.getItem(DRAFT_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          return parsed && typeof parsed === 'object' ? parsed : null;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function saveDraft(draft) {
+        try {
+          window.localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function clearDraft() {
+        try {
+          window.localStorage.removeItem(DRAFT_KEY);
+        } catch (err) {}
+      }
+
+      function loadTheme() {
+        try {
+          return window.localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light';
+        } catch (err) {
+          return 'light';
+        }
+      }
+
+      function saveTheme(theme) {
+        try {
+          window.localStorage.setItem(THEME_KEY, theme);
+        } catch (err) {}
+      }
+
+      // ================== UTILITAS WAKTU ==================
+      function canOpenCapsule(capsule, now = Date.now()) {
+        if (!capsule || typeof capsule.unlockAt !== 'number') return false;
+        return now >= capsule.unlockAt;
+      }
+
+      function getCapsuleStatus(capsule, now = Date.now()) {
+        if (capsule.openedAt) return 'opened';
+        if (now >= capsule.unlockAt) return 'ready';
+        return 'locked';
+      }
+
+      function getCountdownParts(targetMs, now = Date.now()) {
+        const diff = Math.max(0, targetMs - now);
+        const totalSeconds = Math.floor(diff / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+        return { totalMs: diff, days, hours, minutes, seconds, isReady: diff === 0 };
+      }
+
+      function padTwo(num) {
+        return String(num).padStart(2, '0');
+      }
+
+      function getSoftWaitMessage(targetMs, now = Date.now()) {
+        const { days, hours, minutes } = getCountdownParts(targetMs, now);
+        if (days >= 1) return `Sabar ya, masih ${days} hari lagi ✨`;
+        if (hours >= 1) return `Sabar ya, masih ${hours} jam ${minutes} menit lagi ✨`;
+        return `Sabar ya, masih ${Math.max(1, minutes)} menit lagi ✨`;
+      }
+
+      function formatDateIndo(ms, includeTime = true) {
+        try {
+          const options = {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric',
+            ...(includeTime ? { hour: '2-digit', minute: '2-digit' } : {}),
+          };
+          return new Intl.DateTimeFormat('id-ID', options).format(new Date(ms));
+        } catch (err) {
+          return new Date(ms).toLocaleString();
+        }
+      }
+
+      function applyPresetDate(preset) {
+        const target = new Date();
+        if (preset.type === 'days') target.setDate(target.getDate() + preset.value);
+        else if (preset.type === 'months') target.setMonth(target.getMonth() + preset.value);
+        else if (preset.type === 'years') target.setFullYear(target.getFullYear() + preset.value);
+        return target;
+      }
+
+      function toDateInputValue(date) {
+        return `${date.getFullYear()}-${padTwo(date.getMonth() + 1)}-${padTwo(date.getDate())}`;
+      }
+
+      function toTimeInputValue(date) {
+        return `${padTwo(date.getHours())}:${padTwo(date.getMinutes())}`;
+      }
+
+      function combineDateAndTime(dateStr, timeStr) {
+        if (!dateStr || !timeStr) return null;
+        const combined = new Date(`${dateStr}T${timeStr}:00`);
+        if (Number.isNaN(combined.getTime())) return null;
+        return combined.getTime();
+      }
+
+      // ================== UTILITAS NOTIFIKASI ==================
+      function isNotificationSupported() {
+        return typeof window !== 'undefined' && 'Notification' in window;
+      }
+
+      function getNotificationPermission() {
+        if (!isNotificationSupported()) return 'unsupported';
+        return window.Notification.permission;
+      }
+
+      async function requestNotificationPermission() {
+        if (!isNotificationSupported()) return 'unsupported';
+        try {
+          return await window.Notification.requestPermission();
+        } catch (err) {
+          return 'denied';
+        }
+      }
+
+      function sendReadyNotification(capsule) {
+        if (!isNotificationSupported() || window.Notification.permission !== 'granted') return false;
+        try {
+          const recipientText = capsule.recipientName
+            ? `untuk ${capsule.recipientName}`
+            : 'untuk dirimu sendiri';
+          new window.Notification("✨ Kapsul Waktu Citra's Siap Dibuka!", {
+            body: `"${capsule.title || 'Surat Tanpa Judul'}" (${recipientText}) sudah waktunya dibuka.`,
+          });
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      // ================== UTILITAS EKSPOR PNG & PDF ==================
+      function wrapCanvasText(ctx, text, maxWidth) {
+        const paragraphs = text.split('\n');
+        const lines = [];
+        paragraphs.forEach((paragraph) => {
+          if (paragraph.trim() === '') {
+            lines.push('');
+            return;
+          }
+          const words = paragraph.split(' ');
+          let currentLine = '';
+          words.forEach((word) => {
+            const testLine = currentLine ? `${currentLine} ${word}` : word;
+            if (ctx.measureText(testLine).width > maxWidth && currentLine) {
+              lines.push(currentLine);
+              currentLine = word;
+            } else {
+              currentLine = testLine;
+            }
+          });
+          if (currentLine) lines.push(currentLine);
+        });
+        return lines;
+      }
+
+      function exportLetterAsPng(capsule) {
+        const style = PAPER_STYLES.find((p) => p.id === capsule.paperStyle) || PAPER_STYLES[0];
+        const width = 1080;
+        const paddingX = 110;
+        const maxTextWidth = width - paddingX * 2;
+
+        const tempCanvas = document.createElement('canvas');
+        const tempCtx = tempCanvas.getContext('2d');
+        tempCtx.font = '34px "Caveat", cursive, Georgia, serif';
+        const bodyLines = wrapCanvasText(tempCtx, capsule.body || '', maxTextWidth);
+
+        const lineHeight = 52;
+        const estimatedHeight = Math.max(1350, 560 + bodyLines.length * lineHeight + 260);
+
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = estimatedHeight;
+        const ctx = canvas.getContext('2d');
+
+        ctx.fillStyle = '#FFF8F0';
+        ctx.fillRect(0, 0, width, estimatedHeight);
+
+        const margin = 48;
+        ctx.fillStyle = style.canvasBg;
+        ctx.strokeStyle = style.canvasBorder;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.roundRect(margin, margin, width - margin * 2, estimatedHeight - margin * 2, 36);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.strokeStyle = style.canvasLine;
+        ctx.lineWidth = 1.5;
+        for (let y = 320; y < estimatedHeight - 210; y += lineHeight) {
+          ctx.beginPath();
+          ctx.moveTo(paddingX, y);
+          ctx.lineTo(width - paddingX, y);
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = style.accentHex;
+        ctx.font = '600 20px "DM Sans", sans-serif';
+        ctx.fillText("KAPSUL WAKTU CITRA'S  •  SURAT UNTUK MASA DEPAN", paddingX, 124);
+
+        if (capsule.mood) {
+          ctx.font = '24px "DM Sans", sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#6E5A5A';
+          ctx.fillText(capsule.mood, width - paddingX, 124);
+          ctx.textAlign = 'left';
+        }
+
+        ctx.fillStyle = '#4A3B3B';
+        ctx.font = '700 44px "Fraunces", Georgia, serif';
+        ctx.fillText(capsule.title || 'Surat Tanpa Judul', paddingX, 196, maxTextWidth);
+
+        ctx.fillStyle = '#7A6464';
+        ctx.font = '500 24px "DM Sans", sans-serif';
+        const recipientLabel = capsule.recipientName
+          ? `Untuk: ${capsule.recipientName}`
+          : 'Untuk: Diriku di Masa Depan';
+        ctx.fillText(recipientLabel, paddingX, 248);
+
+        ctx.fillStyle = '#4A3B3B';
+        ctx.font = '34px "Caveat", Georgia, serif';
+        let cursorY = 314;
+        bodyLines.forEach((line) => {
+          ctx.fillText(line, paddingX, cursorY);
+          cursorY += lineHeight;
+        });
+
+        const footerY = estimatedHeight - 175;
+        ctx.fillStyle = '#4A3B3B';
+        ctx.font = '600 32px "Caveat", Georgia, serif';
+        ctx.fillText(`— ${capsule.senderName || 'Pengirim Misterius'}`, paddingX, footerY);
+
+        ctx.fillStyle = '#826D6D';
+        ctx.font = '20px "DM Sans", sans-serif';
+        ctx.fillText(`Ditulis pada: ${formatDateIndo(capsule.createdAt)}`, paddingX, footerY + 46);
+        ctx.fillText(
+          `Dibuka pada: ${formatDateIndo(capsule.openedAt || Date.now())}`,
+          paddingX,
+          footerY + 78
+        );
+
+        const link = document.createElement('a');
+        const safeName = (capsule.title || 'surat').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        link.download = `kapsul-waktu-${safeName}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      }
+
+      // ================== UTILITAS LINK BERBAGI TANPA BACKEND ==================
+      const SHARE_SECRET = 'KapsulWaktuCitra2026!';
+
+      function xorBytes(bytes) {
+        const keyBytes = new TextEncoder().encode(SHARE_SECRET);
+        const out = new Uint8Array(bytes.length);
+        for (let i = 0; i < bytes.length; i += 1) {
+          out[i] = bytes[i] ^ keyBytes[i % keyBytes.length];
+        }
+        return out;
+      }
+
+      function bytesToBase64Url(bytes) {
+        let binary = '';
+        for (let i = 0; i < bytes.length; i += 1) {
+          binary += String.fromCharCode(bytes[i]);
+        }
+        return window.btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+      }
+
+      function base64UrlToBytes(str) {
+        const padded = str.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((str.length + 3) % 4);
+        const binary = window.atob(padded);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i += 1) {
+          bytes[i] = binary.charCodeAt(i);
+        }
+        return bytes;
+      }
+
+      function encodeCapsuleShareToken(capsule) {
+        const payload = {
+          v: 1,
+          id: capsule.id,
+          t: capsule.title,
+          r: capsule.recipientName || '',
+          s: capsule.senderName || '',
+          b: capsule.body || '',
+          m: capsule.mood || '',
+          p: capsule.paperStyle || 'krem',
+          c: capsule.capsuleColor || 'pink-putih',
+          k: capsule.sticker || 'bintang',
+          ca: capsule.createdAt || Date.now(),
+          ua: capsule.unlockAt,
+        };
+        const utf8Bytes = new TextEncoder().encode(JSON.stringify(payload));
+        return `kw1.${bytesToBase64Url(xorBytes(utf8Bytes))}`;
+      }
+
+      function decodeCapsuleShareToken(token) {
+        try {
+          if (!token || typeof token !== 'string' || !token.startsWith('kw1.')) return null;
+          const bytes = base64UrlToBytes(token.slice(4));
+          const json = new TextDecoder().decode(xorBytes(bytes));
+          const data = JSON.parse(json);
+          if (!data || data.v !== 1 || typeof data.ua !== 'number' || typeof data.b !== 'string') {
+            return null;
+          }
+          return {
+            id: typeof data.id === 'string' ? data.id : `shared_${Date.now()}`,
+            title: typeof data.t === 'string' ? data.t : 'Surat Kapsul Waktu',
+            recipientName: typeof data.r === 'string' ? data.r : '',
+            senderName: typeof data.s === 'string' ? data.s : 'Seseorang',
+            body: data.b,
+            mood: typeof data.m === 'string' ? data.m : '',
+            paperStyle: typeof data.p === 'string' ? data.p : 'krem',
+            capsuleColor: typeof data.c === 'string' ? data.c : 'pink-putih',
+            sticker: typeof data.k === 'string' ? data.k : 'bintang',
+            createdAt: typeof data.ca === 'number' ? data.ca : Date.now(),
+            unlockAt: data.ua,
+            openedAt: null,
+            notified: false,
+            isShared: true,
+          };
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function buildCapsuleShareUrl(capsule) {
+        const baseUrl = window.location.href.split('#')[0].split('?')[0];
+        return `${baseUrl}?kapsul=${encodeURIComponent(encodeCapsuleShareToken(capsule))}`;
+      }
+
+      async function copyTextSafely(text) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+            return true;
+          }
+        } catch (err) {}
+        try {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(textarea);
+          return ok;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      // ================== IKON SVG RINGAN ==================
+      const Icon = ({ name, className = 'w-4 h-4' }) => {
+        const props = {
+          className,
+          viewBox: '0 0 24 24',
+          fill: 'none',
+          stroke: 'currentColor',
+          strokeWidth: 2,
+          strokeLinecap: 'round',
+          strokeLinejoin: 'round',
+        };
+        switch (name) {
+          case 'sparkles':
+            return (
+              <svg {...props}>
+                <path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3z" />
+                <path d="M5 18l.8 1.7L7.5 20.5 5.8 21.3 5 23l-.8-1.7L2.5 20.5l1.7-.8L5 18z" />
+              </svg>
+            );
+          case 'home':
+            return (
+              <svg {...props}>
+                <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />
+              </svg>
+            );
+          case 'pen':
+            return (
+              <svg {...props}>
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+              </svg>
+            );
+          case 'archive':
+            return (
+              <svg {...props}>
+                <rect x="3" y="4" width="18" height="4" rx="1" />
+                <path d="M5 8v11a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8" />
+                <path d="M10 12h4" />
+              </svg>
+            );
+          case 'bell':
+            return (
+              <svg {...props}>
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+              </svg>
+            );
+          case 'moon':
+            return (
+              <svg {...props}>
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            );
+          case 'sun':
+            return (
+              <svg {...props}>
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+              </svg>
+            );
+          case 'lock':
+            return (
+              <svg {...props}>
+                <rect x="3" y="11" width="18" height="11" rx="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+            );
+          case 'clock':
+            return (
+              <svg {...props}>
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+              </svg>
+            );
+          case 'calendar':
+            return (
+              <svg {...props}>
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <path d="M16 2v4M8 2v4M3 10h18" />
+              </svg>
+            );
+          case 'arrow-left':
+            return (
+              <svg {...props}>
+                <path d="M19 12H5M12 19l-7-7 7-7" />
+              </svg>
+            );
+          case 'arrow-right':
+            return (
+              <svg {...props}>
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            );
+          case 'download':
+            return (
+              <svg {...props}>
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+            );
+          case 'printer':
+            return (
+              <svg {...props}>
+                <polyline points="6 9 6 2 18 2 18 9" />
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                <rect x="6" y="14" width="12" height="8" />
+              </svg>
+            );
+          case 'trash':
+            return (
+              <svg {...props}>
+                <polyline points="3 6 5 6 21 6" />
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                <path d="M10 11v6M14 11v6" />
+              </svg>
+            );
+          case 'check':
+            return (
+              <svg {...props}>
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            );
+          case 'reset':
+            return (
+              <svg {...props}>
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+            );
+          case 'share':
+            return (
+              <svg {...props}>
+                <circle cx="18" cy="5" r="3" />
+                <circle cx="6" cy="12" r="3" />
+                <circle cx="18" cy="19" r="3" />
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+              </svg>
+            );
+          default:
+            return null;
+        }
+      };
+
+      // ================== KOMPONEN LATAR & HEADER ==================
+      function BackgroundDecor() {
+        const stars = [
+          { top: '12%', left: '8%', size: 14, delay: 0 },
+          { top: '22%', right: '10%', size: 18, delay: 0.8 },
+          { top: '45%', left: '5%', size: 12, delay: 1.4 },
+          { top: '65%', right: '7%', size: 16, delay: 0.4 },
+          { top: '80%', left: '14%', size: 14, delay: 1.9 },
+          { top: '16%', left: '42%', size: 10, delay: 1.1 },
+        ];
+
+        return (
+          <div className="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
+            <div className="absolute -top-32 -left-24 h-96 w-96 rounded-full bg-pinkPastel/25 dark:bg-pinkPastel/10 blur-3xl" />
+            <div className="absolute top-1/3 -right-28 h-[28rem] w-[28rem] rounded-full bg-biruLangit/25 dark:bg-biruLangit/10 blur-3xl" />
+            <div className="absolute -bottom-24 left-1/4 h-96 w-96 rounded-full bg-kuningMentega/30 dark:bg-lavender/10 blur-3xl" />
+
+            <motion.svg
+              viewBox="0 0 180 80"
+              className="absolute top-20 left-[6%] w-28 sm:w-36 text-white/75 dark:text-white/5"
+              animate={{ x: [0, 14, 0], y: [0, -4, 0] }}
+              transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
+            >
+              <path
+                fill="currentColor"
+                d="M38 66h104c15 0 26-10 26-23 0-12-9-22-21-23-4-12-16-20-30-20-16 0-30 11-33 26-3-1-7-2-11-2-14 0-25 10-25 23 0 11 9 19 20 19z"
+              />
+            </motion.svg>
+
+            <motion.svg
+              viewBox="0 0 180 80"
+              className="hidden sm:block absolute top-32 right-[8%] w-32 text-white/70 dark:text-white/5"
+              animate={{ x: [0, -16, 0], y: [0, 5, 0] }}
+              transition={{ duration: 15, repeat: Infinity, ease: 'easeInOut' }}
+            >
+              <path
+                fill="currentColor"
+                d="M38 66h104c15 0 26-10 26-23 0-12-9-22-21-23-4-12-16-20-30-20-16 0-30 11-33 26-3-1-7-2-11-2-14 0-25 10-25 23 0 11 9 19 20 19z"
+              />
+            </motion.svg>
+
+            {stars.map((star, idx) => (
+              <motion.span
+                key={idx}
+                style={{ top: star.top, left: star.left, right: star.right, fontSize: star.size }}
+                className="absolute select-none text-amber-400/70 dark:text-kuningMentega/60"
+                animate={{ opacity: [0.35, 1, 0.35], scale: [0.9, 1.15, 0.9] }}
+                transition={{ duration: 3.4, delay: star.delay, repeat: Infinity, ease: 'easeInOut' }}
+              >
+                ✦
+              </motion.span>
+            ))}
+
+            <div className="grain-overlay absolute inset-0" />
+          </div>
+        );
+      }
+
+      function Header({
+        currentView,
+        onNavigate,
+        capsuleCount,
+        readyCount,
+        theme,
+        onToggleTheme,
+        notifPermission,
+        onRequestNotif,
+      }) {
+        const navItems = [
+          { id: 'home', label: 'Beranda', icon: 'home' },
+          { id: 'write', label: 'Tulis Surat', icon: 'pen' },
+          { id: 'shelf', label: 'Rak Kapsul', icon: 'archive', badge: capsuleCount, pulse: readyCount > 0 },
+        ];
+
+        return (
+          <header className="no-print sticky top-0 z-30 backdrop-blur-md bg-krem/80 dark:bg-[#211A24]/80 border-b border-cokelatTua/10 dark:border-white/10">
+            <div className="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+              <button
+                type="button"
+                onClick={() => onNavigate('home')}
+                className="flex items-center gap-2.5 group focus:outline-none"
+              >
+                <span className="h-10 w-10 rounded-2xl bg-gradient-to-br from-pinkPastel to-kuningMentega flex items-center justify-center shadow-soft group-hover:scale-105 transition-transform">
+                  <Icon name="sparkles" className="w-5 h-5 text-cokelatTua" />
+                </span>
+                <div className="text-left">
+                  <h1 className="font-serif font-bold text-lg sm:text-xl leading-tight text-cokelatTua dark:text-krem">
+                    Kapsul Waktu Citra's
+                  </h1>
+                  <p className="text-[11px] text-cokelatTua/65 dark:text-krem/60 hidden sm:block">
+                    Surat rahasia untuk masa depan
+                  </p>
+                </div>
+              </button>
+
+              <nav className="flex items-center gap-1.5 sm:gap-2 order-3 sm:order-2 w-full sm:w-auto justify-center">
+                {navItems.map((item) => {
+                  const active = currentView === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => onNavigate(item.id)}
+                      className={`relative flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all ${
+                        active
+                          ? 'bg-cokelatTua text-krem dark:bg-pinkPastel dark:text-cokelatTua shadow-soft'
+                          : 'bg-white/70 dark:bg-white/10 text-cokelatTua/80 dark:text-krem/80 hover:bg-white dark:hover:bg-white/20'
+                      }`}
+                    >
+                      <Icon name={item.icon} className="w-4 h-4" />
+                      <span>{item.label}</span>
+                      {typeof item.badge === 'number' && item.badge > 0 && (
+                        <span
+                          className={`ml-0.5 px-1.5 py-0.5 text-[11px] rounded-full font-semibold ${
+                            active
+                              ? 'bg-pinkPastel text-cokelatTua dark:bg-cokelatTua dark:text-krem'
+                              : 'bg-pinkPastel/50 text-cokelatTua dark:bg-pinkPastel/30 dark:text-krem'
+                          }`}
+                        >
+                          {item.badge}
+                        </span>
+                      )}
+                      {item.pulse && (
+                        <span
+                          className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-emerald-400 ring-2 ring-krem dark:ring-[#211A24] animate-pulse"
+                          title={`${readyCount} kapsul siap dibuka!`}
+                        />
+                      )}
+                    </button>
+                  );
+                })}
+              </nav>
+
+              <div className="flex items-center gap-2 order-2 sm:order-3">
+                {notifPermission !== 'unsupported' && (
+                  <button
+                    type="button"
+                    onClick={onRequestNotif}
+                    title={
+                      notifPermission === 'granted'
+                        ? 'Notifikasi kapsul aktif'
+                        : 'Aktifkan notifikasi saat kapsul siap dibuka'
+                    }
+                    className={`p-2.5 rounded-full border transition-all ${
+                      notifPermission === 'granted'
+                        ? 'bg-emerald-50 border-emerald-200 text-emerald-700 dark:bg-emerald-950/50 dark:border-emerald-700/50 dark:text-emerald-300'
+                        : 'bg-white/80 dark:bg-white/10 border-cokelatTua/10 dark:border-white/10 text-cokelatTua/80 dark:text-krem/80 hover:scale-105'
+                    }`}
+                  >
+                    <Icon name="bell" className="w-4 h-4" />
+                  </button>
+                )}
+
+                <button
+                  type="button"
+                  onClick={onToggleTheme}
+                  aria-label={theme === 'dark' ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'}
+                  title={theme === 'dark' ? 'Mode Terang' : 'Mode Malam Berbintang'}
+                  className="p-2.5 rounded-full bg-white/80 dark:bg-white/10 border border-cokelatTua/10 dark:border-white/10 text-cokelatTua dark:text-kuningMentega hover:scale-105 transition-transform"
+                >
+                  <Icon name={theme === 'dark' ? 'sun' : 'moon'} className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          </header>
+        );
+      }
+
+      // ================== KOMPONEN KAPSUL 3D ==================
+      function Capsule3D({
+        colorId = 'pink-putih',
+        stickerId = 'bintang',
+        size = 'md',
+        status = 'locked',
+        isSplit = false,
+        shake = false,
+        className = '',
+      }) {
+        const palette = CAPSULE_COLORS.find((c) => c.id === colorId) || CAPSULE_COLORS[0];
+        const sticker = CAPSULE_STICKERS.find((s) => s.id === stickerId);
+
+        const dimensions = {
+          xs: { w: 40, h: 48, stickerSize: 'text-[10px]' },
+          sm: { w: 68, h: 82, stickerSize: 'text-sm' },
+          md: { w: 104, h: 124, stickerSize: 'text-xl' },
+          lg: { w: 148, h: 176, stickerSize: 'text-3xl' },
+        }[size] || { w: 104, h: 124, stickerSize: 'text-xl' };
+
+        const isReady = status === 'ready';
+
+        return (
+          <motion.div
+            style={{ width: dimensions.w, height: dimensions.h }}
+            className={`relative select-none flex items-center justify-center ${className}`}
+            animate={
+              shake
+                ? { rotate: [0, -10, 10, -8, 8, -4, 0], x: [0, -4, 4, -3, 3, 0] }
+                : isReady && !isSplit
+                ? { y: [0, -4, 0], scale: [1, 1.03, 1] }
+                : { rotate: 0, x: 0 }
+            }
+            transition={
+              shake
+                ? { duration: 0.48 }
+                : isReady && !isSplit
+                ? { duration: 2.2, repeat: Infinity, ease: 'easeInOut' }
+                : { duration: 0.3 }
+            }
+          >
+            {isReady && !isSplit && (
+              <motion.div
+                className="absolute inset-0 rounded-full blur-xl opacity-70"
+                style={{ background: `radial-gradient(circle, ${palette.top}, ${palette.bottom})` }}
+                animate={{ scale: [0.92, 1.16, 0.92], opacity: [0.45, 0.85, 0.45] }}
+                transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+              />
+            )}
+
+            {!isSplit && (
+              <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-[72%] h-3 rounded-full blur-sm bg-cokelatTua/20 dark:bg-black/45" />
+            )}
+
+            <div className="relative w-full h-full flex flex-col items-center justify-center">
+              <motion.div
+                animate={isSplit ? { y: -dimensions.h * 0.28, rotate: -14, x: -6 } : { y: 0, rotate: 0, x: 0 }}
+                transition={{ type: 'spring', stiffness: 160, damping: 14 }}
+                style={{
+                  background: `radial-gradient(circle at 32% 28%, #ffffffaa 0%, ${palette.top} 38%, ${palette.topShadow} 100%)`,
+                  borderColor: palette.ring,
+                }}
+                className="relative w-full h-1/2 rounded-t-full border-t border-x overflow-hidden shadow-inner z-10"
+              >
+                <div className="absolute top-[14%] left-[18%] w-[28%] h-[42%] rounded-full bg-white/55 rotate-[-24deg] blur-[0.5px]" />
+                <div className="absolute top-[22%] left-[14%] w-[10%] h-[14%] rounded-full bg-white/80" />
+                {sticker && sticker.symbol && (
+                  <span className={`absolute bottom-1.5 right-3 ${dimensions.stickerSize} drop-shadow-sm`}>
+                    {sticker.symbol}
+                  </span>
+                )}
+              </motion.div>
+
+              <motion.div
+                animate={{ opacity: isSplit ? 0 : 1, scaleX: isSplit ? 0.6 : 1 }}
+                className="w-[102%] h-1.5 rounded-full z-20 shadow-sm"
+                style={{ background: `linear-gradient(90deg, ${palette.topShadow}, #ffffffcc, ${palette.topShadow})` }}
+              />
+
+              <motion.div
+                animate={isSplit ? { y: dimensions.h * 0.24, rotate: 10, x: 5 } : { y: 0, rotate: 0, x: 0 }}
+                transition={{ type: 'spring', stiffness: 160, damping: 14 }}
+                style={{
+                  background: `radial-gradient(circle at 35% 30%, #ffffffcc 0%, ${palette.bottom} 45%, ${palette.bottomShadow} 100%)`,
+                  borderColor: palette.ring,
+                }}
+                className="relative w-full h-1/2 rounded-b-full border-b border-x overflow-hidden shadow-capsule z-10"
+              >
+                <div className="absolute bottom-[16%] right-[20%] w-[35%] h-[18%] rounded-full bg-white/40 blur-[1px]" />
+                {status === 'opened' && !isSplit && (
+                  <span className="absolute inset-0 flex items-center justify-center text-[10px] font-semibold tracking-wide text-cokelatTua/60">
+                    TERBUKA
+                  </span>
+                )}
+              </motion.div>
+            </div>
+          </motion.div>
+        );
+      }
+
+      // ================== MESIN GACHAPON & BERANDA ==================
+      function GachaponMachine({ capsules = [], onInspectShelf }) {
+        const [spinCount, setSpinCount] = useState(0);
+
+        const domeCapsules = useMemo(() => {
+          const slots = [
+            { x: -64, y: 42, r: -18 },
+            { x: -18, y: 48, r: 12 },
+            { x: 30, y: 44, r: -8 },
+            { x: 68, y: 38, r: 22 },
+            { x: -46, y: 8, r: 15 },
+            { x: 4, y: 12, r: -14 },
+            { x: 50, y: 6, r: 10 },
+            { x: -24, y: -26, r: -22 },
+            { x: 26, y: -24, r: 19 },
+            { x: 0, y: -56, r: 6 },
+            { x: -58, y: -22, r: 28 },
+            { x: 56, y: -28, r: -26 },
+          ];
+
+          return capsules.map((cap, index) => {
+            const slot = slots[index % slots.length];
+            const layerOffset = Math.floor(index / slots.length) * 6;
+            return {
+              capsule: cap,
+              x: slot.x + ((index % 3) - 1) * 4,
+              y: slot.y - layerOffset,
+              r: slot.r,
+              delay: (index % 7) * 0.25,
+            };
+          });
+        }, [capsules]);
+
+        return (
+          <div className="relative flex flex-col items-center select-none">
+            <div className="w-32 h-7 rounded-t-3xl bg-gradient-to-b from-pinkPastel to-[#F69BB0] border-2 border-white/80 dark:border-white/20 shadow-soft z-20 flex items-center justify-center">
+              <span className="w-12 h-1.5 rounded-full bg-white/60" />
+            </div>
+
+            <div className="relative w-64 h-64 sm:w-72 sm:h-72 -mt-1 rounded-full bg-gradient-to-br from-white/75 via-biruLangit/20 to-pinkPastel/20 dark:from-white/15 dark:via-biruLangit/10 dark:to-pinkPastel/10 border-4 border-white/85 dark:border-white/20 shadow-soft overflow-hidden flex items-center justify-center backdrop-blur-sm z-10">
+              <div className="pointer-events-none absolute top-5 left-7 w-14 h-28 rounded-full bg-white/45 rotate-[-25deg] blur-[1px] z-30" />
+              <div className="pointer-events-none absolute bottom-6 right-8 w-8 h-8 rounded-full bg-white/30 z-30" />
+
+              {capsules.length === 0 ? (
+                <div className="text-center px-6">
+                  <p className="text-3xl mb-1.5">✨</p>
+                  <p className="text-xs sm:text-sm font-medium text-cokelatTua/65 dark:text-krem/70">
+                    Kubah masih kosong.
+                    <br />
+                    Tulis surat pertamamu!
+                  </p>
+                </div>
+              ) : (
+                <div className="relative w-full h-full flex items-center justify-center">
+                  {domeCapsules.map((item) => (
+                    <motion.div
+                      key={`${item.capsule.id}-${spinCount}`}
+                      initial={{ x: item.x, y: item.y - (spinCount > 0 ? 18 : 0), rotate: item.r }}
+                      animate={{
+                        x: [item.x, item.x + 5, item.x - 4, item.x],
+                        y: [item.y, item.y - 8, item.y + 3, item.y],
+                        rotate: [item.r, item.r + 12, item.r - 10, item.r],
+                      }}
+                      transition={{
+                        duration: spinCount > 0 ? 1.2 : 4.2,
+                        delay: spinCount > 0 ? 0 : item.delay,
+                        repeat: Infinity,
+                        ease: 'easeInOut',
+                      }}
+                      className="absolute"
+                    >
+                      <Capsule3D colorId={item.capsule.capsuleColor} stickerId={item.capsule.sticker} size="xs" />
+                    </motion.div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className="relative w-56 sm:w-64 -mt-5 pt-7 pb-5 px-5 rounded-3xl bg-gradient-to-b from-[#FFE6EC] to-pinkPastel dark:from-[#4A3442] dark:to-[#3A2834] border-2 border-white/80 dark:border-white/15 shadow-capsule z-20 flex flex-col items-center gap-3">
+              <div className="px-3.5 py-1 rounded-full bg-white/85 dark:bg-black/25 text-xs font-semibold text-cokelatTua dark:text-krem shadow-sm">
+                {capsules.length} Kapsul Tersimpan
+              </div>
+
+              <div className="w-full flex items-center justify-between px-2 mt-1">
+                <button
+                  type="button"
+                  onClick={() => setSpinCount((c) => c + 1)}
+                  title="Putar tuas untuk mengaduk kapsul"
+                  className="group relative w-14 h-14 rounded-full bg-kuningMentega border-2 border-white shadow-soft flex items-center justify-center hover:scale-105 active:scale-95 transition-transform"
+                >
+                  <motion.div
+                    animate={{ rotate: spinCount * 180 }}
+                    transition={{ type: 'spring', stiffness: 120, damping: 12 }}
+                    className="w-10 h-3 rounded-full bg-cokelatTua/80 flex items-center justify-center"
+                  >
+                    <span className="w-2 h-2 rounded-full bg-white" />
+                  </motion.div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={onInspectShelf}
+                  className="w-24 h-16 rounded-2xl bg-cokelatTua/15 dark:bg-black/35 border-2 border-white/60 dark:border-white/10 flex flex-col items-center justify-center hover:bg-cokelatTua/20 transition-colors"
+                >
+                  <span className="text-[11px] font-semibold text-cokelatTua dark:text-krem">Lihat Rak →</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="w-44 h-3 rounded-b-2xl bg-cokelatTua/15 dark:bg-black/40" />
+          </div>
+        );
+      }
+
+      function HomePage({ capsules, readyCount, onStartWrite, onGoShelf }) {
+        return (
+          <motion.section
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.35 }}
+            className="max-w-5xl mx-auto px-4 py-8 sm:py-12"
+          >
+            <div className="grid md:grid-cols-2 gap-10 items-center">
+              <div className="text-center md:text-left space-y-5">
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-kuningMentega/70 dark:bg-kuningMentega/20 text-cokelatTua dark:text-kuningMentega text-xs font-semibold">
+                  <Icon name="sparkles" className="w-3.5 h-3.5" />
+                  Mesin Kapsul Kenangan
+                </span>
+
+                <h2 className="font-serif text-3xl sm:text-5xl font-bold leading-tight text-cokelatTua dark:text-krem">
+                  Kirim sepucuk surat untuk{' '}
+                  <span className="italic text-[#D46A84] dark:text-pinkPastel">masa depan.</span>
+                </h2>
+
+                <p className="text-sm sm:text-base text-cokelatTua/80 dark:text-krem/80 leading-relaxed max-w-md mx-auto md:mx-0">
+                  Tuangkan harapan, cerita hari ini, atau pesan hangat untuk orang tersayang. Masukkan ke dalam kapsul
+                  gachapon, segel rapat, dan buka kembali saat waktunya tiba.
+                </p>
+
+                {readyCount > 0 && (
+                  <motion.button
+                    type="button"
+                    onClick={onGoShelf}
+                    className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-emerald-100/90 dark:bg-emerald-900/40 border border-emerald-300/70 dark:border-emerald-700/50 text-emerald-800 dark:text-emerald-200 text-xs sm:text-sm font-medium hover:brightness-95 transition"
+                  >
+                    <Icon name="clock" className="w-4 h-4 animate-pulse" />
+                    <span>
+                      Ada <strong>{readyCount}</strong> kapsul yang sudah waktunya dibuka!
+                    </span>
+                  </motion.button>
+                )}
+
+                <div className="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-3 pt-2">
+                  <button
+                    type="button"
+                    onClick={onStartWrite}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-cokelatTua text-krem dark:bg-pinkPastel dark:text-cokelatTua font-semibold shadow-capsule hover:-translate-y-0.5 active:translate-y-0 transition-all"
+                  >
+                    <Icon name="pen" className="w-4 h-4" />
+                    <span>Tulis Surat Baru</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={onGoShelf}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white/80 dark:bg-white/10 border border-cokelatTua/15 dark:border-white/15 text-cokelatTua dark:text-krem font-medium hover:bg-white dark:hover:bg-white/15 transition-all"
+                  >
+                    <Icon name="archive" className="w-4 h-4" />
+                    <span>Rak Kapsul ({capsules.length})</span>
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex flex-col items-center">
+                <GachaponMachine capsules={capsules} onInspectShelf={onGoShelf} />
+                <p className="mt-3 text-xs text-cokelatTua/60 dark:text-krem/60">
+                  Tips: klik tuas kuning di mesin untuk mengaduk kapsul ✨
+                </p>
+              </div>
+            </div>
+          </motion.section>
+        );
+      }
+
+      // ================== ALUR TULIS SURAT ==================
+      function WriteStep({ draft, onChange, onResetDraft, draftSavedAt, error, onNext }) {
+        const activePaper = PAPER_STYLES.find((p) => p.id === draft.paperStyle) || PAPER_STYLES[0];
+
+        return (
+          <div className="space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs font-semibold uppercase tracking-wider text-cokelatTua/60 dark:text-krem/60 mr-1">
+                  Kertas:
+                </span>
+                {PAPER_STYLES.map((paper) => {
+                  const active = paper.id === draft.paperStyle;
+                  return (
+                    <button
+                      key={paper.id}
+                      type="button"
+                      onClick={() => onChange('paperStyle', paper.id)}
+                      className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-all flex items-center gap-1.5 ${
+                        active
+                          ? 'border-cokelatTua dark:border-pinkPastel ring-2 ring-pinkPastel/50 bg-white dark:bg-white/15 font-semibold'
+                          : 'border-cokelatTua/15 dark:border-white/15 bg-white/60 dark:bg-white/5 hover:bg-white'
+                      }`}
+                    >
+                      <span
+                        className="w-3 h-3 rounded-full border border-black/15"
+                        style={{ backgroundColor: paper.canvasBg }}
+                      />
+                      <span>{paper.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="flex items-center gap-3 text-xs text-cokelatTua/65 dark:text-krem/65">
+                {draftSavedAt && (
+                  <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-300">
+                    <Icon name="check" className="w-3.5 h-3.5" />
+                    Draf tersimpan otomatis
+                  </span>
+                )}
+                <button
+                  type="button"
+                  onClick={onResetDraft}
+                  className="inline-flex items-center gap-1 hover:text-cokelatTua dark:hover:text-krem transition-colors"
+                >
+                  <Icon name="reset" className="w-3.5 h-3.5" />
+                  <span>Reset</span>
+                </button>
+              </div>
+            </div>
+
+            <div
+              className={`relative rounded-3xl border-2 p-5 sm:p-8 shadow-soft transition-colors ${activePaper.bgClass} ${activePaper.borderClass} ${activePaper.textClass}`}
+            >
+              <div className="grid sm:grid-cols-2 gap-4 mb-5">
+                <div>
+                  <label className="block text-xs font-semibold opacity-70 mb-1.5">Judul Surat *</label>
+                  <input
+                    type="text"
+                    value={draft.title}
+                    onChange={(e) => onChange('title', e.target.value)}
+                    placeholder="Misal: Untuk diriku di usia 25..."
+                    maxLength={80}
+                    className="w-full px-3.5 py-2.5 rounded-2xl bg-white/70 dark:bg-black/20 border border-cokelatTua/10 dark:border-white/10 font-serif text-base focus:outline-none focus:ring-2 focus:ring-pinkPastel"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold opacity-70 mb-1.5">Nama Penerima (opsional)</label>
+                  <input
+                    type="text"
+                    value={draft.recipientName}
+                    onChange={(e) => onChange('recipientName', e.target.value)}
+                    placeholder="Kosongkan jika untuk diri sendiri"
+                    maxLength={50}
+                    className="w-full px-3.5 py-2.5 rounded-2xl bg-white/70 dark:bg-black/20 border border-cokelatTua/10 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-pinkPastel"
+                  />
+                </div>
+              </div>
+
+              <div className="mb-5">
+                <label className="block text-xs font-semibold opacity-70 mb-2">Suasana Hati Saat Menulis</label>
+                <div className="flex flex-wrap gap-2">
+                  {MOOD_OPTIONS.map((m) => {
+                    const moodString = `${m.emoji} ${m.label}`;
+                    const selected = draft.mood === moodString;
+                    return (
+                      <button
+                        key={m.id}
+                        type="button"
+                        onClick={() => onChange('mood', moodString)}
+                        className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-all ${
+                          selected
+                            ? 'bg-kuningMentega text-cokelatTua border-cokelatTua/30 shadow-sm scale-[1.03]'
+                            : 'bg-white/60 dark:bg-white/10 border-cokelatTua/10 dark:border-white/10 hover:bg-white/90'
+                        }`}
+                      >
+                        {moodString}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="mb-5">
+                <div className="flex items-center justify-between mb-1.5">
+                  <label className="text-xs font-semibold opacity-70">Isi Surat *</label>
+                  <span className="text-xs opacity-65">{draft.body.length} karakter</span>
+                </div>
+                <textarea
+                  rows={8}
+                  value={draft.body}
+                  onChange={(e) => onChange('body', e.target.value)}
+                  placeholder="Hai diriku di masa depan, saat kamu membaca ini aku berharap..."
+                  className="paper-lined w-full px-4 py-2 rounded-2xl bg-white/50 dark:bg-black/15 border border-cokelatTua/10 dark:border-white/10 font-hand text-2xl sm:text-[26px] tracking-wide focus:outline-none focus:ring-2 focus:ring-pinkPastel resize-y min-h-[240px]"
+                />
+              </div>
+
+              <div className="max-w-xs">
+                <label className="block text-xs font-semibold opacity-70 mb-1.5">Dari (Nama Pengirim) *</label>
+                <input
+                  type="text"
+                  value={draft.senderName}
+                  onChange={(e) => onChange('senderName', e.target.value)}
+                  placeholder="Namamu..."
+                  maxLength={50}
+                  className="w-full px-3.5 py-2.5 rounded-2xl bg-white/70 dark:bg-black/20 border border-cokelatTua/10 dark:border-white/10 font-hand text-xl focus:outline-none focus:ring-2 focus:ring-pinkPastel"
+                />
+              </div>
+            </div>
+
+            {error && (
+              <p className="text-sm text-rose-600 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/40 px-4 py-2.5 rounded-2xl">
+                {error}
+              </p>
+            )}
+
+            <div className="flex justify-end">
+              <button
+                type="button"
+                onClick={onNext}
+                className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-cokelatTua text-krem dark:bg-pinkPastel dark:text-cokelatTua font-semibold shadow-soft hover:-translate-y-0.5 transition-all"
+              >
+                <span>Lanjut: Pilih Kapsul</span>
+                <Icon name="arrow-right" className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        );
+      }
+
+      function CapsulePickerStep({ draft, onChange, onBack, onNext }) {
+        const selectedColor = CAPSULE_COLORS.find((c) => c.id === draft.capsuleColor) || CAPSULE_COLORS[0];
+        const selectedSticker = CAPSULE_STICKERS.find((s) => s.id === draft.sticker) || CAPSULE_STICKERS[0];
+
+        return (
+          <div className="space-y-6">
+            <div className="grid md:grid-cols-2 gap-6 items-center bg-white/80 dark:bg-white/5 border border-cokelatTua/10 dark:border-white/10 rounded-3xl p-6 sm:p-8 shadow-soft">
+              <div className="flex flex-col items-center justify-center py-6 px-4 rounded-3xl bg-gradient-to-b from-krem to-biruLangit/20 dark:from-white/5 dark:to-black/20 border border-cokelatTua/10 dark:border-white/10">
+                <div className="mb-5 transition-transform duration-300 hover:-translate-y-1.5">
+                  <Capsule3D colorId={draft.capsuleColor} stickerId={draft.sticker} size="lg" />
+                </div>
+                <p className="font-serif font-semibold text-base text-cokelatTua dark:text-krem">
+                  {selectedColor.label}
+                </p>
+                <p className="text-xs text-cokelatTua/65 dark:text-krem/65 mt-0.5">
+                  Dekorasi: {selectedSticker.symbol ? `${selectedSticker.symbol} ${selectedSticker.label}` : 'Polos'}
+                </p>
+              </div>
+
+              <div className="space-y-6">
+                <div>
+                  <h3 className="font-serif font-semibold text-base mb-3 text-cokelatTua dark:text-krem">
+                    Pilih Warna Kapsul
+                  </h3>
+                  <div className="grid grid-cols-2 gap-3">
+                    {CAPSULE_COLORS.map((c) => {
+                      const active = c.id === draft.capsuleColor;
+                      return (
+                        <button
+                          key={c.id}
+                          type="button"
+                          onClick={() => onChange('capsuleColor', c.id)}
+                          className={`flex items-center gap-3 p-3 rounded-2xl border text-left transition-all ${
+                            active
+                              ? 'border-cokelatTua dark:border-pinkPastel ring-2 ring-pinkPastel/50 bg-krem dark:bg-white/15'
+                              : 'border-cokelatTua/10 dark:border-white/10 bg-white/60 dark:bg-white/5 hover:bg-white'
+                          }`}
+                        >
+                          <span className="w-7 h-7 rounded-full border border-black/10 shrink-0 overflow-hidden flex flex-col">
+                            <span className="h-1/2 w-full" style={{ backgroundColor: c.top }} />
+                            <span className="h-1/2 w-full" style={{ backgroundColor: c.bottom }} />
+                          </span>
+                          <span className="text-xs sm:text-sm font-medium">{c.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div>
+                  <h3 className="font-serif font-semibold text-base mb-3 text-cokelatTua dark:text-krem">
+                    Tambahkan Stiker Kecil
+                  </h3>
+                  <div className="flex flex-wrap gap-2.5">
+                    {CAPSULE_STICKERS.map((st) => {
+                      const active = st.id === draft.sticker;
+                      return (
+                        <button
+                          key={st.id}
+                          type="button"
+                          onClick={() => onChange('sticker', st.id)}
+                          className={`px-4 py-2 rounded-full border text-xs sm:text-sm font-medium transition-all ${
+                            active
+                              ? 'bg-kuningMentega text-cokelatTua border-cokelatTua/30 shadow-sm font-semibold'
+                              : 'bg-white/60 dark:bg-white/5 border-cokelatTua/10 dark:border-white/10 hover:bg-white'
+                          }`}
+                        >
+                          {st.symbol ? `${st.symbol} ` : ''}
+                          {st.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between">
+              <button
+                type="button"
+                onClick={onBack}
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/80 dark:bg-white/10 border border-cokelatTua/15 dark:border-white/15 font-medium hover:bg-white transition"
+              >
+                <Icon name="arrow-left" className="w-4 h-4" />
+                <span>Kembali</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={onNext}
+                className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-cokelatTua text-krem dark:bg-pinkPastel dark:text-cokelatTua font-semibold shadow-soft hover:-translate-y-0.5 transition-all"
+              >
+                <span>Lanjut: Atur Waktu</span>
+                <Icon name="arrow-right" className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        );
+      }
+
+      function ScheduleStep({
+        draft,
+        unlockDate,
+        unlockTime,
+        onChangeDate,
+        onChangeTime,
+        error,
+        onBack,
+        onRequestSeal,
+      }) {
+        const handlePreset = (preset) => {
+          const target = applyPresetDate(preset);
+          onChangeDate(toDateInputValue(target));
+          onChangeTime(toTimeInputValue(target));
+        };
+
+        const previewMs = combineDateAndTime(unlockDate, unlockTime);
+        const isFuture = previewMs !== null && previewMs > Date.now();
+
+        return (
+          <div className="space-y-6">
+            <div className="bg-white/85 dark:bg-white/5 border border-cokelatTua/10 dark:border-white/10 rounded-3xl p-6 sm:p-8 shadow-soft space-y-6">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-5 pb-5 border-b border-cokelatTua/10 dark:border-white/10">
+                <div className="mx-auto sm:mx-0">
+                  <Capsule3D colorId={draft.capsuleColor} stickerId={draft.sticker} size="sm" />
+                </div>
+                <div className="text-center sm:text-left">
+                  <p className="text-xs uppercase tracking-wider font-semibold text-cokelatTua/55 dark:text-krem/55">
+                    Ringkasan Kapsul
+                  </p>
+                  <h3 className="font-serif text-xl font-bold text-cokelatTua dark:text-krem">
+                    {draft.title || 'Surat Tanpa Judul'}
+                  </h3>
+                  <p className="text-sm text-cokelatTua/75 dark:text-krem/75">
+                    {draft.recipientName ? `Untuk ${draft.recipientName}` : 'Untuk Diri Sendiri'} • Dari{' '}
+                    {draft.senderName}
+                  </p>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider text-cokelatTua/65 dark:text-krem/65 mb-2.5">
+                  Preset Cepat
+                </label>
+                <div className="flex flex-wrap gap-2">
+                  {TIME_PRESETS.map((preset) => (
+                    <button
+                      key={preset.id}
+                      type="button"
+                      onClick={() => handlePreset(preset)}
+                      className="px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-krem dark:bg-white/10 border border-cokelatTua/15 dark:border-white/15 hover:bg-kuningMentega hover:text-cokelatTua transition-colors"
+                    >
+                      +{preset.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="flex items-center gap-1.5 text-xs font-semibold text-cokelatTua/75 dark:text-krem/75 mb-1.5">
+                    <Icon name="calendar" className="w-3.5 h-3.5" />
+                    <span>Tanggal Buka</span>
+                  </label>
+                  <input
+                    type="date"
+                    value={unlockDate}
+                    min={toDateInputValue(new Date())}
+                    onChange={(e) => onChangeDate(e.target.value)}
+                    className="w-full px-4 py-3 rounded-2xl bg-krem/70 dark:bg-black/25 border border-cokelatTua/15 dark:border-white/15 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-pinkPastel"
+                  />
+                </div>
+
+                <div>
+                  <label className="flex items-center gap-1.5 text-xs font-semibold text-cokelatTua/75 dark:text-krem/75 mb-1.5">
+                    <Icon name="clock" className="w-3.5 h-3.5" />
+                    <span>Jam Buka</span>
+                  </label>
+                  <input
+                    type="time"
+                    value={unlockTime}
+                    onChange={(e) => onChangeTime(e.target.value)}
+                    className="w-full px-4 py-3 rounded-2xl bg-krem/70 dark:bg-black/25 border border-cokelatTua/15 dark:border-white/15 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-pinkPastel"
+                  />
+                </div>
+              </div>
+
+              {previewMs && (
+                <div
+                  className={`rounded-2xl px-4 py-3 text-sm border ${
+                    isFuture
+                      ? 'bg-biruLangit/20 dark:bg-biruLangit/10 border-biruLangit/50 text-cokelatTua dark:text-krem'
+                      : 'bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800/40 text-rose-700 dark:text-rose-300'
+                  }`}
+                >
+                  {isFuture ? (
+                    <span>
+                      Kapsul akan terkunci rapat hingga <strong>{formatDateIndo(previewMs)}</strong>.
+                    </span>
+                  ) : (
+                    <span>Tanggal & jam buka harus berada di masa depan ya.</span>
+                  )}
+                </div>
+              )}
+
+              {error && (
+                <p className="text-sm text-rose-600 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/40 px-4 py-2.5 rounded-2xl">
+                  {error}
+                </p>
+              )}
+            </div>
+
+            <div className="flex items-center justify-between">
+              <button
+                type="button"
+                onClick={onBack}
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/80 dark:bg-white/10 border border-cokelatTua/15 dark:border-white/15 font-medium hover:bg-white transition"
+              >
+                <Icon name="arrow-left" className="w-4 h-4" />
+                <span>Kembali</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={onRequestSeal}
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-cokelatTua text-krem dark:bg-pinkPastel dark:text-cokelatTua font-semibold shadow-capsule hover:-translate-y-0.5 transition-all"
+              >
+                <Icon name="lock" className="w-4 h-4" />
+                <span>Segel Kapsul</span>
+              </button>
+            </div>
+          </div>
+        );
+      }
+
+      function SealingAnimation({ capsule, onComplete }) {
+        const [stage, setStage] = useState(0);
+        const [copied, setCopied] = useState(false);
+
+        useEffect(() => {
+          const t1 = setTimeout(() => setStage(1), 750);
+          const t2 = setTimeout(() => setStage(2), 1600);
+          const t3 = setTimeout(() => setStage(3), 2400);
+          return () => {
+            clearTimeout(t1);
+            clearTimeout(t2);
+            clearTimeout(t3);
+          };
+        }, []);
+
+        const handleCopyShareLink = async () => {
+          const url = buildCapsuleShareUrl(capsule);
+          const ok = await copyTextSafely(url);
+          if (ok) {
+            setCopied(true);
+            setTimeout(() => setCopied(false), 3000);
+          }
+        };
+
+        const isLocalFile = typeof window !== 'undefined' && window.location.protocol === 'file:';
+
+        const stageMessages = [
+          'Melipat surat dengan rapi...',
+          'Memasukkan surat ke dalam kapsul...',
+          'Menyegel kapsul dengan rapat...',
+          'Kapsul meluncur masuk ke Rak Kapsul! ✨',
+        ];
+
+        return (
+          <div className="bg-white/85 dark:bg-white/5 border border-cokelatTua/10 dark:border-white/10 rounded-3xl p-8 sm:p-12 shadow-soft text-center flex flex-col items-center justify-center min-h-[400px] overflow-hidden">
+            <div className="relative h-64 w-full max-w-xs flex flex-col items-center justify-center">
+              {stage >= 2 && (
+                <motion.div
+                  initial={{ opacity: 0, y: -12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="absolute top-0 w-36 h-6 rounded-b-2xl bg-pinkPastel/80 border-b-2 border-x-2 border-white shadow-sm"
+                />
+              )}
+
+              {stage < 2 && (
+                <motion.div
+                  initial={{ scale: 1, y: -36, opacity: 1 }}
+                  animate={
+                    stage === 0
+                      ? { scaleY: 0.45, scaleX: 0.72, y: -12, opacity: 1 }
+                      : { scale: 0.25, y: 20, opacity: 0 }
+                  }
+                  transition={{ duration: 0.65, ease: 'easeInOut' }}
+                  className="w-28 h-24 rounded-xl bg-krem border-2 border-[#EADBC8] shadow-soft flex items-center justify-center z-20"
+                >
+                  <span className="font-hand text-lg text-cokelatTua">💌</span>
+                </motion.div>
+              )}
+
+              <motion.div
+                animate={
+                  stage === 3 ? { y: [0, 52, 42, 48], scale: [1, 1.04, 0.98, 1] } : { y: 0, scale: 1 }
+                }
+                transition={{ duration: 0.75, ease: 'easeOut' }}
+                className="z-10"
+              >
+                <Capsule3D
+                  colorId={capsule.capsuleColor}
+                  stickerId={capsule.sticker}
+                  size="md"
+                  isSplit={stage < 2}
+                />
+              </motion.div>
+
+              {stage === 3 && (
+                <motion.div
+                  initial={{ scaleX: 0.4, opacity: 0 }}
+                  animate={{ scaleX: 1, opacity: 1 }}
+                  className="mt-8 w-48 h-2.5 rounded-full bg-gradient-to-r from-pinkPastel via-kuningMentega to-biruLangit shadow-sm"
+                />
+              )}
+            </div>
+
+            <motion.p
+              key={stage}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="mt-4 font-serif text-lg sm:text-xl font-semibold text-cokelatTua dark:text-krem flex items-center gap-2"
+            >
+              <Icon name="sparkles" className="w-4 h-4 text-[#D46A84]" />
+              <span>{stageMessages[stage]}</span>
+            </motion.p>
+
+            {stage === 3 && (
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="mt-6 flex flex-col items-center gap-3"
+              >
+                <div className="flex flex-wrap items-center justify-center gap-3">
+                  <button
+                    type="button"
+                    onClick={onComplete}
+                    className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-cokelatTua text-krem dark:bg-pinkPastel dark:text-cokelatTua font-semibold shadow-capsule hover:-translate-y-0.5 transition-all"
+                  >
+                    <Icon name="check" className="w-4 h-4" />
+                    <span>Lihat di Rak Kapsul</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleCopyShareLink}
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-kuningMentega text-cokelatTua font-semibold shadow-soft hover:-translate-y-0.5 transition-all"
+                  >
+                    <Icon name="share" className="w-4 h-4" />
+                    <span>{copied ? 'Link Tersalin! 💌' : 'Salin Link untuk Dikirim'}</span>
+                  </button>
+                </div>
+
+                {copied && (
+                  <p className="text-xs text-emerald-700 dark:text-emerald-300">
+                    Link kapsul tersalin! Penerima baru bisa membacanya saat tanggal buka tiba.
+                  </p>
+                )}
+
+                {isLocalFile && (
+                  <p className="text-[11px] text-cokelatTua/60 dark:text-krem/60 max-w-md">
+                    Catatan: agar link ini bisa dibuka di HP orang lain, unggah dulu web ini ke Netlify Drop / Vercel.
+                  </p>
+                )}
+              </motion.div>
+            )}
+          </div>
+        );
+      }
+
+      const DEFAULT_DRAFT = {
+        title: '',
+        recipientName: '',
+        senderName: '',
+        body: '',
+        mood: '🌸 Penuh Harap',
+        paperStyle: 'krem',
+        capsuleColor: 'pink-putih',
+        sticker: 'bintang',
+      };
+
+      function WriteFlow({ onSaveCapsule, onFinishFlow }) {
+        const [step, setStep] = useState(1);
+        const [draft, setDraft] = useState(() => ({ ...DEFAULT_DRAFT, ...(loadDraft() || {}) }));
+        const [draftSavedAt, setDraftSavedAt] = useState(null);
+        const [error, setError] = useState('');
+        const [showConfirmModal, setShowConfirmModal] = useState(false);
+        const [sealedCapsule, setSealedCapsule] = useState(null);
+
+        const defaultTarget = applyPresetDate(TIME_PRESETS[1]);
+        const [unlockDate, setUnlockDate] = useState(() => toDateInputValue(defaultTarget));
+        const [unlockTime, setUnlockTime] = useState(() => toTimeInputValue(defaultTarget));
+
+        useEffect(() => {
+          if (step === 4) return;
+          const timer = setTimeout(() => {
+            if (saveDraft(draft)) setDraftSavedAt(Date.now());
+          }, 350);
+          return () => clearTimeout(timer);
+        }, [draft, step]);
+
+        const handleFieldChange = (field, value) => {
+          setError('');
+          setDraft((prev) => ({ ...prev, [field]: value }));
+        };
+
+        const handleResetDraft = () => {
+          setDraft(DEFAULT_DRAFT);
+          clearDraft();
+          setDraftSavedAt(null);
+          setError('');
+        };
+
+        const handleNextFromWrite = () => {
+          if (!draft.title.trim()) return setError('Tuliskan judul surat terlebih dahulu ya.');
+          if (!draft.body.trim()) return setError('Isi surat masih kosong. Yuk tuangkan pesanmu dulu.');
+          if (!draft.senderName.trim()) return setError('Isi nama pengirim terlebih dahulu ya.');
+          setError('');
+          setStep(2);
+        };
+
+        const handleRequestSeal = () => {
+          const unlockAt = combineDateAndTime(unlockDate, unlockTime);
+          if (!unlockAt || unlockAt <= Date.now()) {
+            setError('Tanggal dan jam buka harus berada di masa depan.');
+            return;
+          }
+          setError('');
+          setShowConfirmModal(true);
+        };
+
+        const handleConfirmSeal = () => {
+          const unlockAt = combineDateAndTime(unlockDate, unlockTime);
+          if (!unlockAt || unlockAt <= Date.now()) {
+            setShowConfirmModal(false);
+            setError('Waktu yang dipilih sudah terlewat. Pilih waktu di masa depan.');
+            return;
+          }
+
+          const newCapsule = {
+            id: `cap_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+            title: draft.title.trim(),
+            recipientName: draft.recipientName.trim(),
+            senderName: draft.senderName.trim(),
+            body: draft.body,
+            mood: draft.mood,
+            paperStyle: draft.paperStyle,
+            capsuleColor: draft.capsuleColor,
+            sticker: draft.sticker,
+            createdAt: Date.now(),
+            unlockAt,
+            openedAt: null,
+            notified: false,
+          };
+
+          setShowConfirmModal(false);
+          setSealedCapsule(newCapsule);
+          onSaveCapsule(newCapsule);
+          clearDraft();
+          setStep(4);
+        };
+
+        const stepsMeta = [
+          { id: 1, label: 'Tulis Surat' },
+          { id: 2, label: 'Pilih Kapsul' },
+          { id: 3, label: 'Atur Waktu' },
+          { id: 4, label: 'Segel' },
+        ];
+
+        return (
+          <motion.section
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            className="max-w-3xl mx-auto px-4 py-6 sm:py-10"
+          >
+            <div className="mb-8">
+              <div className="flex items-center justify-between max-w-lg mx-auto">
+                {stepsMeta.map((item, idx) => {
+                  const active = step === item.id;
+                  const passed = step > item.id;
+                  return (
+                    <React.Fragment key={item.id}>
+                      <div className="flex flex-col items-center gap-1.5">
+                        <div
+                          className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all ${
+                            active
+                              ? 'bg-cokelatTua text-krem dark:bg-pinkPastel dark:text-cokelatTua scale-110 shadow-soft'
+                              : passed
+                              ? 'bg-pinkPastel text-cokelatTua'
+                              : 'bg-white/80 dark:bg-white/10 text-cokelatTua/50 dark:text-krem/50'
+                          }`}
+                        >
+                          {item.id}
+                        </div>
+                        <span
+                          className={`text-[11px] font-medium ${
+                            active
+                              ? 'text-cokelatTua dark:text-krem font-semibold'
+                              : 'text-cokelatTua/55 dark:text-krem/55'
+                          }`}
+                        >
+                          {item.label}
+                        </span>
+                      </div>
+                      {idx < stepsMeta.length - 1 && (
+                        <div
+                          className={`flex-1 h-0.5 mx-2 -mt-5 rounded-full ${
+                            step > item.id ? 'bg-pinkPastel' : 'bg-cokelatTua/10 dark:bg-white/10'
+                          }`}
+                        />
+                      )}
+                    </React.Fragment>
+                  );
+                })}
+              </div>
+            </div>
+
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={step}
+                initial={{ opacity: 0, x: 16 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -16 }}
+                transition={{ duration: 0.22 }}
+              >
+                {step === 1 && (
+                  <WriteStep
+                    draft={draft}
+                    onChange={handleFieldChange}
+                    onResetDraft={handleResetDraft}
+                    draftSavedAt={draftSavedAt}
+                    error={error}
+                    onNext={handleNextFromWrite}
+                  />
+                )}
+                {step === 2 && (
+                  <CapsulePickerStep
+                    draft={draft}
+                    onChange={handleFieldChange}
+                    onBack={() => setStep(1)}
+                    onNext={() => setStep(3)}
+                  />
+                )}
+                {step === 3 && (
+                  <ScheduleStep
+                    draft={draft}
+                    unlockDate={unlockDate}
+                    unlockTime={unlockTime}
+                    onChangeDate={(v) => {
+                      setError('');
+                      setUnlockDate(v);
+                    }}
+                    onChangeTime={(v) => {
+                      setError('');
+                      setUnlockTime(v);
+                    }}
+                    error={error}
+                    onBack={() => setStep(2)}
+                    onRequestSeal={handleRequestSeal}
+                  />
+                )}
+                {step === 4 && sealedCapsule && (
+                  <SealingAnimation capsule={sealedCapsule} onComplete={onFinishFlow} />
+                )}
+              </motion.div>
+            </AnimatePresence>
+
+            <AnimatePresence>
+              {showConfirmModal && (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="fixed inset-0 z-50 bg-black/45 backdrop-blur-sm flex items-center justify-center p-4"
+                >
+                  <motion.div
+                    initial={{ scale: 0.92, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    exit={{ scale: 0.92, opacity: 0 }}
+                    className="max-w-md w-full rounded-3xl bg-krem dark:bg-[#2F2633] border border-cokelatTua/15 dark:border-white/15 p-6 shadow-capsule text-center space-y-4"
+                  >
+                    <div className="mx-auto w-12 h-12 rounded-2xl bg-kuningMentega flex items-center justify-center text-cokelatTua">
+                      <Icon name="lock" className="w-6 h-6" />
+                    </div>
+                    <h3 className="font-serif text-xl font-bold text-cokelatTua dark:text-krem">
+                      Segel kapsul ini?
+                    </h3>
+                    <p className="text-sm text-cokelatTua/80 dark:text-krem/80 leading-relaxed">
+                      Segel kapsul ini? Surat tidak bisa dibaca atau diedit sampai waktunya tiba.
+                    </p>
+                    <div className="flex items-center justify-center gap-3 pt-2">
+                      <button
+                        type="button"
+                        onClick={() => setShowConfirmModal(false)}
+                        className="px-5 py-2.5 rounded-full bg-white dark:bg-white/10 border border-cokelatTua/15 dark:border-white/15 text-sm font-medium hover:brightness-95 transition"
+                      >
+                        Periksa Lagi
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleConfirmSeal}
+                        className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-cokelatTua text-krem dark:bg-pinkPastel dark:text-cokelatTua text-sm font-semibold shadow-soft hover:-translate-y-0.5 transition"
+                      >
+                        <Icon name="lock" className="w-4 h-4" />
+                        <span>Ya, Segel!</span>
+                      </button>
+                    </div>
+                  </motion.div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </motion.section>
+        );
+      }
+
+      // ================== RAK KAPSUL ==================
+      function CapsuleShelf({ capsules, now, onOpenCapsule, onDeleteCapsule, onStartWrite }) {
+        const [filter, setFilter] = useState('all');
+        const [shakingId, setShakingId] = useState(null);
+        const [softMessage, setSoftMessage] = useState(null);
+        const [copiedId, setCopiedId] = useState(null);
+
+        const handleShareCapsule = async (e, capsule) => {
+          e.stopPropagation();
+          const url = buildCapsuleShareUrl(capsule);
+          const ok = await copyTextSafely(url);
+          if (ok) {
+            setCopiedId(capsule.id);
+            setSoftMessage({
+              id: `share-${capsule.id}`,
+              text: `Link kapsul "${capsule.title || 'Surat Tanpa Judul'}" tersalin! Kirim ke penerima via WhatsApp 💌`,
+            });
+            setTimeout(() => setCopiedId(null), 2500);
+          }
+        };
+
+        const counts = useMemo(() => {
+          const res = { all: capsules.length, locked: 0, ready: 0, opened: 0 };
+          capsules.forEach((cap) => {
+            res[getCapsuleStatus(cap, now)] += 1;
+          });
+          return res;
+        }, [capsules, now]);
+
+        const filteredCapsules = useMemo(() => {
+          const sorted = [...capsules].sort((a, b) => b.createdAt - a.createdAt);
+          if (filter === 'all') return sorted;
+          return sorted.filter((cap) => getCapsuleStatus(cap, now) === filter);
+        }, [capsules, filter, now]);
+
+        const handleCardClick = (capsule) => {
+          if (getCapsuleStatus(capsule, now) === 'locked') {
+            setShakingId(capsule.id);
+            setSoftMessage({ id: capsule.id, text: getSoftWaitMessage(capsule.unlockAt, now) });
+            setTimeout(() => setShakingId(null), 550);
+            return;
+          }
+          onOpenCapsule(capsule);
+        };
+
+        const filters = [
+          { id: 'all', label: 'Semua' },
+          { id: 'locked', label: 'Terkunci' },
+          { id: 'ready', label: 'Siap Dibuka' },
+          { id: 'opened', label: 'Sudah Dibaca' },
+        ];
+
+        if (capsules.length === 0) {
+          return (
+            <motion.section
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="max-w-3xl mx-auto px-4 py-14 text-center"
+            >
+              <div className="rounded-3xl bg-white/80 dark:bg-white/5 border border-cokelatTua/10 dark:border-white/10 p-10 shadow-soft flex flex-col items-center gap-4">
+                <div className="opacity-85">
+                  <Capsule3D colorId="pink-putih" stickerId="bintang" size="md" />
+                </div>
+                <h2 className="font-serif text-2xl font-bold text-cokelatTua dark:text-krem mt-2">
+                  Belum ada kapsul. Yuk tulis surat pertamamu!
+                </h2>
+                <p className="text-sm text-cokelatTua/70 dark:text-krem/70 max-w-md">
+                  Setiap surat yang kamu segel akan tersimpan aman di rak ini sampai tanggal dan jam yang kamu tentukan tiba.
+                </p>
+                <button
+                  type="button"
+                  onClick={onStartWrite}
+                  className="mt-2 inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-cokelatTua text-krem dark:bg-pinkPastel dark:text-cokelatTua font-semibold shadow-capsule hover:-translate-y-0.5 transition-all"
+                >
+                  <Icon name="pen" className="w-4 h-4" />
+                  <span>Tulis Surat Pertamamu</span>
+                </button>
+              </div>
+            </motion.section>
+          );
+        }
+
+        return (
+          <motion.section
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            className="max-w-5xl mx-auto px-4 py-8"
+          >
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+              <div>
+                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-cokelatTua dark:text-krem">
+                  Rak Kapsul
+                </h2>
+                <p className="text-sm text-cokelatTua/70 dark:text-krem/70">
+                  Klik kapsul yang bersinar untuk membukanya, atau intip hitung mundurnya.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-2">
+                {filters.map((item) => {
+                  const active = filter === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => setFilter(item.id)}
+                      className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border transition-all ${
+                        active
+                          ? 'bg-cokelatTua text-krem border-cokelatTua dark:bg-pinkPastel dark:text-cokelatTua dark:border-pinkPastel shadow-sm'
+                          : 'bg-white/75 dark:bg-white/5 border-cokelatTua/10 dark:border-white/10 hover:bg-white'
+                      }`}
+                    >
+                      {item.label} ({counts[item.id]})
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <AnimatePresence>
+              {softMessage && (
+                <motion.div
+                  key={softMessage.id + softMessage.text}
+                  initial={{ opacity: 0, y: -8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  className="mb-5 px-4 py-3 rounded-2xl bg-kuningMentega/70 dark:bg-kuningMentega/20 border border-amber-300/60 dark:border-kuningMentega/30 text-cokelatTua dark:text-kuningMentega text-sm font-medium flex items-center justify-between gap-3"
+                >
+                  <span>{softMessage.text}</span>
+                  <button
+                    type="button"
+                    onClick={() => setSoftMessage(null)}
+                    className="text-xs underline opacity-70 hover:opacity-100"
+                  >
+                    Tutup
+                  </button>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            {filteredCapsules.length === 0 ? (
+              <div className="rounded-3xl bg-white/70 dark:bg-white/5 border border-cokelatTua/10 dark:border-white/10 p-10 text-center text-sm text-cokelatTua/70 dark:text-krem/70">
+                Tidak ada kapsul di kategori ini.
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {filteredCapsules.map((capsule) => {
+                  const status = getCapsuleStatus(capsule, now);
+                  const countdown = getCountdownParts(capsule.unlockAt, now);
+                  const isShaking = shakingId === capsule.id;
+
+                  return (
+                    <motion.div
+                      key={capsule.id}
+                      layout
+                      whileHover={{ y: -5 }}
+                      onClick={() => handleCardClick(capsule)}
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          handleCardClick(capsule);
+                        }
+                      }}
+                      className={`group relative cursor-pointer rounded-3xl p-5 border transition-all shadow-soft flex flex-col items-center text-center ${
+                        status === 'ready'
+                          ? 'bg-gradient-to-b from-white to-kuningMentega/30 dark:from-white/10 dark:to-kuningMentega/10 border-amber-300 dark:border-kuningMentega/40'
+                          : 'bg-white/80 dark:bg-white/5 border-cokelatTua/10 dark:border-white/10 hover:bg-white dark:hover:bg-white/10'
+                      }`}
+                    >
+                      <div className="absolute top-3.5 right-3.5 flex items-center gap-1">
+                        <button
+                          type="button"
+                          onClick={(e) => handleShareCapsule(e, capsule)}
+                          title="Salin link kapsul untuk dikirim"
+                          className={`p-1.5 rounded-full transition ${
+                            copiedId === capsule.id
+                              ? 'opacity-100 bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300'
+                              : 'opacity-70 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 text-cokelatTua/55 dark:text-krem/55 hover:text-cokelatTua hover:bg-kuningMentega/60 dark:hover:bg-white/15'
+                          }`}
+                        >
+                          <Icon name="share" className="w-4 h-4" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            if (window.confirm(`Hapus kapsul "${capsule.title || 'Surat Tanpa Judul'}" dari rak?`)) {
+                              onDeleteCapsule(capsule.id);
+                            }
+                          }}
+                          title="Hapus kapsul"
+                          className="p-1.5 rounded-full opacity-70 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 text-cokelatTua/45 dark:text-krem/45 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition"
+                        >
+                          <Icon name="trash" className="w-4 h-4" />
+                        </button>
+                      </div>
+
+                      <div className="mb-4 flex flex-wrap items-center justify-center gap-1.5">
+                        {capsule.isShared && (
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-pinkPastel/45 dark:bg-pinkPastel/25 text-cokelatTua dark:text-krem">
+                            💌 Kiriman
+                          </span>
+                        )}
+                        {status === 'locked' && (
+                          <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-semibold bg-cokelatTua/10 dark:bg-white/10 text-cokelatTua/80 dark:text-krem/80">
+                            <Icon name="lock" className="w-3 h-3" />
+                            Terkunci
+                          </span>
+                        )}
+                        {status === 'ready' && (
+                          <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-200 animate-pulse">
+                            <Icon name="sparkles" className="w-3 h-3" />
+                            Siap Dibuka!
+                          </span>
+                        )}
+                        {status === 'opened' && (
+                          <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-semibold bg-lavender/40 dark:bg-lavender/20 text-cokelatTua dark:text-krem">
+                            Sudah Dibaca
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="my-2 transition-transform duration-300 group-hover:scale-105">
+                        <Capsule3D
+                          colorId={capsule.capsuleColor}
+                          stickerId={capsule.sticker}
+                          size="md"
+                          status={status}
+                          shake={isShaking}
+                        />
+                      </div>
+
+                      <div className="mt-4 w-full space-y-1.5">
+                        <h3 className="font-serif text-lg font-bold text-cokelatTua dark:text-krem line-clamp-1">
+                          {capsule.title || 'Surat Tanpa Judul'}
+                        </h3>
+                        <p className="text-xs text-cokelatTua/70 dark:text-krem/70">
+                          {capsule.recipientName ? `Untuk: ${capsule.recipientName}` : 'Untuk: Diri Sendiri'}
+                        </p>
+                        <p className="inline-flex items-center justify-center gap-1 text-[11px] text-cokelatTua/60 dark:text-krem/60">
+                          <Icon name="calendar" className="w-3 h-3" />
+                          <span>Buka: {formatDateIndo(capsule.unlockAt)}</span>
+                        </p>
+                      </div>
+
+                      <div className="mt-4 w-full pt-3 border-t border-cokelatTua/10 dark:border-white/10">
+                        {status === 'locked' ? (
+                          <div>
+                            <p className="text-[10px] uppercase tracking-wider text-cokelatTua/55 dark:text-krem/55 mb-1">
+                              Hitung Mundur
+                            </p>
+                            <div className="font-mono text-xs sm:text-sm font-bold tracking-wider text-cokelatTua dark:text-kuningMentega">
+                              {countdown.days}h : {padTwo(countdown.hours)}j : {padTwo(countdown.minutes)}m :{' '}
+                              {padTwo(countdown.seconds)}d
+                            </div>
+                          </div>
+                        ) : status === 'ready' ? (
+                          <span className="inline-block text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+                            Ketuk untuk membuka kapsul ✨
+                          </span>
+                        ) : (
+                          <span className="inline-block text-xs text-cokelatTua/65 dark:text-krem/65">
+                            Dibuka {formatDateIndo(capsule.openedAt, false)} • Baca lagi
+                          </span>
+                        )}
+                      </div>
+                    </motion.div>
+                  );
+                })}
+              </div>
+            )}
+          </motion.section>
+        );
+      }
+
+      // ================== LAYAR BUKA KAPSUL ==================
+      function OpenCapsuleView({ capsule, now, onMarkOpened, onBack }) {
+        const unlocked = canOpenCapsule(capsule, now);
+        const alreadyOpenedBefore = Boolean(capsule.openedAt);
+
+        const [phase, setPhase] = useState(alreadyOpenedBefore ? 'revealed' : 'closed');
+        const [typedCount, setTypedCount] = useState(alreadyOpenedBefore ? capsule.body.length : 0);
+        const [isShaking, setIsShaking] = useState(false);
+
+        const paper = PAPER_STYLES.find((p) => p.id === capsule.paperStyle) || PAPER_STYLES[0];
+
+        const particles = useMemo(
+          () =>
+            Array.from({ length: 22 }, (_, i) => ({
+              id: i,
+              x: (Math.sin(i * 1.7) * 190).toFixed(0),
+              y: (-80 - (i % 5) * 42).toFixed(0),
+              rotate: (i * 47) % 360,
+              symbol: i % 3 === 0 ? '✨' : i % 3 === 1 ? '⭐' : '🌸',
+              delay: (i % 6) * 0.06,
+            })),
+          []
+        );
+
+        useEffect(() => {
+          if (!unlocked || phase !== 'revealed') return;
+          const timer = setInterval(() => {
+            setTypedCount((prev) => {
+              if (prev >= capsule.body.length) {
+                clearInterval(timer);
+                return prev;
+              }
+              const next = prev + 3;
+              if (next >= capsule.body.length) {
+                clearInterval(timer);
+                return capsule.body.length;
+              }
+              return next;
+            });
+          }, 22);
+          return () => clearInterval(timer);
+        }, [unlocked, phase, capsule.body.length]);
+
+        // Aturan penting: jangan pernah render isi surat sebelum waktunya!
+        if (!unlocked) {
+          return (
+            <motion.section
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="max-w-2xl mx-auto px-4 py-10 text-center"
+            >
+              <div className="rounded-3xl bg-white/85 dark:bg-white/5 border border-cokelatTua/10 dark:border-white/10 p-8 sm:p-10 shadow-soft space-y-5">
+                <div className="flex justify-center">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsShaking(true);
+                      setTimeout(() => setIsShaking(false), 550);
+                    }}
+                    className="focus:outline-none"
+                  >
+                    <Capsule3D
+                      colorId={capsule.capsuleColor}
+                      stickerId={capsule.sticker}
+                      size="lg"
+                      status="locked"
+                      shake={isShaking}
+                    />
+                  </button>
+                </div>
+                <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-cokelatTua/10 dark:bg-white/10 text-xs font-semibold">
+                  <Icon name="lock" className="w-3.5 h-3.5" />
+                  <span>Kapsul Masih Terkunci</span>
+                </div>
+                <h2 className="font-serif text-2xl font-bold text-cokelatTua dark:text-krem">{capsule.title}</h2>
+                <p className="text-base font-medium text-[#C55B75] dark:text-pinkPastel">
+                  {getSoftWaitMessage(capsule.unlockAt, now)}
+                </p>
+                <p className="text-xs text-cokelatTua/65 dark:text-krem/65">
+                  Akan terbuka pada {formatDateIndo(capsule.unlockAt)}
+                </p>
+                <div className="pt-2">
+                  <button
+                    type="button"
+                    onClick={onBack}
+                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-cokelatTua text-krem dark:bg-pinkPastel dark:text-cokelatTua text-sm font-semibold"
+                  >
+                    <Icon name="arrow-left" className="w-4 h-4" />
+                    <span>Kembali ke Rak</span>
+                  </button>
+                </div>
+              </div>
+            </motion.section>
+          );
+        }
+
+        const handleCrackOpen = () => {
+          setPhase('splitting');
+          if (!capsule.openedAt) onMarkOpened(capsule.id);
+          setTimeout(() => setPhase('revealed'), 1050);
+        };
+
+        const displayedText = capsule.body.slice(0, typedCount);
+        const isTypingDone = typedCount >= capsule.body.length;
+
+        return (
+          <motion.section
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            className="max-w-3xl mx-auto px-4 py-8"
+          >
+            <div className="no-print mb-5 flex flex-wrap items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={onBack}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 dark:bg-white/10 border border-cokelatTua/15 dark:border-white/15 text-sm font-medium hover:bg-white transition"
+              >
+                <Icon name="arrow-left" className="w-4 h-4" />
+                <span>Kembali ke Rak</span>
+              </button>
+
+              {phase === 'revealed' && (
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => exportLetterAsPng(capsule)}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-kuningMentega text-cokelatTua text-xs sm:text-sm font-semibold shadow-sm hover:brightness-95 transition"
+                  >
+                    <Icon name="download" className="w-4 h-4" />
+                    <span>Simpan Gambar</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => window.print()}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-cokelatTua text-krem dark:bg-pinkPastel dark:text-cokelatTua text-xs sm:text-sm font-semibold shadow-sm hover:opacity-95 transition"
+                  >
+                    <Icon name="printer" className="w-4 h-4" />
+                    <span>Ekspor PDF</span>
+                  </button>
+                </div>
+              )}
+            </div>
+
+            {phase !== 'revealed' && (
+              <div className="relative rounded-3xl bg-white/85 dark:bg-white/5 border border-cokelatTua/10 dark:border-white/10 p-8 sm:p-12 shadow-soft text-center flex flex-col items-center justify-center min-h-[420px] overflow-hidden">
+                {phase === 'splitting' &&
+                  particles.map((p) => (
+                    <motion.span
+                      key={p.id}
+                      initial={{ x: 0, y: 0, opacity: 1, scale: 0.4, rotate: 0 }}
+                      animate={{
+                        x: Number(p.x),
+                        y: Number(p.y),
+                        opacity: [1, 1, 0],
+                        scale: [0.6, 1.25, 0.9],
+                        rotate: p.rotate,
+                      }}
+                      transition={{ duration: 1.15, delay: p.delay, ease: 'easeOut' }}
+                      className="pointer-events-none absolute text-xl z-30"
+                    >
+                      {p.symbol}
+                    </motion.span>
+                  ))}
+
+                <motion.div animate={phase === 'splitting' ? { scale: 1.08 } : { scale: 1 }} className="mb-8">
+                  <Capsule3D
+                    colorId={capsule.capsuleColor}
+                    stickerId={capsule.sticker}
+                    size="lg"
+                    status="ready"
+                    isSplit={phase === 'splitting'}
+                  />
+                </motion.div>
+
+                {phase === 'closed' ? (
+                  <div className="space-y-4">
+                    <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200 text-xs font-semibold">
+                      <Icon name="sparkles" className="w-3.5 h-3.5" />
+                      Waktunya Telah Tiba!
+                    </span>
+                    <h2 className="font-serif text-2xl sm:text-3xl font-bold text-cokelatTua dark:text-krem">
+                      {capsule.title}
+                    </h2>
+                    <button
+                      type="button"
+                      onClick={handleCrackOpen}
+                      className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-cokelatTua text-krem dark:bg-pinkPastel dark:text-cokelatTua font-semibold shadow-capsule hover:-translate-y-0.5 transition-all"
+                    >
+                      <Icon name="sparkles" className="w-4 h-4" />
+                      <span>Buka Kapsul Sekarang</span>
+                    </button>
+                  </div>
+                ) : (
+                  <p className="font-serif text-lg font-semibold text-cokelatTua dark:text-krem animate-pulse">
+                    Membuka kapsul kenanganmu... ✨
+                  </p>
+                )}
+              </div>
+            )}
+
+            {phase === 'revealed' && (
+              <motion.article
+                id="printable-letter"
+                initial={{ opacity: 0, y: 24, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ duration: 0.5, ease: 'easeOut' }}
+                className={`relative rounded-3xl border-2 p-6 sm:p-10 shadow-capsule ${paper.bgClass} ${paper.borderClass} ${paper.textClass}`}
+              >
+                <div className="flex flex-wrap items-start justify-between gap-3 pb-5 border-b border-cokelatTua/10 dark:border-white/10">
+                  <div>
+                    <span className="text-[11px] uppercase tracking-widest font-semibold opacity-60">
+                      Kapsul Waktu Citra's • Surat Terbuka
+                    </span>
+                    <h2 className="font-serif text-2xl sm:text-3xl font-bold mt-1">{capsule.title}</h2>
+                    <p className="text-sm opacity-75 mt-1">
+                      {capsule.recipientName ? `Untuk: ${capsule.recipientName}` : 'Untuk: Diriku di Masa Depan'}
+                    </p>
+                  </div>
+
+                  {capsule.mood && (
+                    <span className="px-3.5 py-1.5 rounded-full bg-white/75 dark:bg-black/25 border border-cokelatTua/10 dark:border-white/10 text-xs font-medium">
+                      {capsule.mood}
+                    </span>
+                  )}
+                </div>
+
+                <div className="py-6 min-h-[220px]">
+                  <p className="paper-lined whitespace-pre-wrap font-hand text-2xl sm:text-[28px] leading-[32px] tracking-wide">
+                    {displayedText}
+                    {!isTypingDone && (
+                      <span className="inline-block w-0.5 h-6 bg-current ml-1 animate-pulse align-middle" />
+                    )}
+                  </p>
+
+                  {!isTypingDone && (
+                    <button
+                      type="button"
+                      onClick={() => setTypedCount(capsule.body.length)}
+                      className="no-print mt-4 text-xs underline opacity-65 hover:opacity-100"
+                    >
+                      Tampilkan seluruh surat seketika
+                    </button>
+                  )}
+                </div>
+
+                <div className="pt-5 border-t border-cokelatTua/10 dark:border-white/10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                  <div>
+                    <p className="font-hand text-2xl sm:text-3xl font-semibold">— {capsule.senderName}</p>
+                  </div>
+
+                  <div className="text-xs opacity-75 space-y-1 sm:text-right">
+                    <p>
+                      Ditulis pada: <strong>{formatDateIndo(capsule.createdAt)}</strong>
+                    </p>
+                    <p>
+                      Dibuka pada: <strong>{formatDateIndo(capsule.openedAt || Date.now())}</strong>
+                    </p>
+                  </div>
+                </div>
+              </motion.article>
+            )}
+          </motion.section>
+        );
+      }
+
+      // ================== APLIKASI UTAMA ==================
+      function App() {
+        const [capsules, setCapsules] = useState(() => loadCapsules());
+        const [view, setView] = useState('home');
+        const [selectedCapsuleId, setSelectedCapsuleId] = useState(null);
+        const [theme, setTheme] = useState(() => loadTheme());
+        const [now, setNow] = useState(() => Date.now());
+        const [notifPermission, setNotifPermission] = useState(() => getNotificationPermission());
+        const [sharedNotice, setSharedNotice] = useState(null);
+
+        useEffect(() => {
+          try {
+            const params = new URLSearchParams(window.location.search);
+            const token = params.get('kapsul');
+            if (!token) return;
+            const decoded = decodeCapsuleShareToken(token);
+            if (decoded) {
+              setCapsules((prev) => {
+                const exists = prev.some((c) => c.id === decoded.id);
+                return exists ? prev : [decoded, ...prev];
+              });
+              setSelectedCapsuleId(decoded.id);
+              setView('open');
+              setSharedNotice(
+                `Kamu menerima kapsul waktu "${decoded.title}" dari ${decoded.senderName || 'seseorang'}! 💌`
+              );
+            }
+            const cleanUrl = window.location.href.split('?')[0].split('#')[0];
+            window.history.replaceState({}, '', cleanUrl);
+          } catch (err) {}
+        }, []);
+
+        useEffect(() => {
+          const root = document.documentElement;
+          if (theme === 'dark') root.classList.add('dark');
+          else root.classList.remove('dark');
+          saveTheme(theme);
+        }, [theme]);
+
+        useEffect(() => {
+          const interval = setInterval(() => setNow(Date.now()), 1000);
+          return () => clearInterval(interval);
+        }, []);
+
+        useEffect(() => {
+          saveCapsules(capsules);
+        }, [capsules]);
+
+        useEffect(() => {
+          if (notifPermission !== 'granted') return;
+          const dueToNotify = capsules.filter((cap) => !cap.notified && !cap.openedAt && now >= cap.unlockAt);
+          if (dueToNotify.length === 0) return;
+
+          dueToNotify.forEach((cap) => sendReadyNotification(cap));
+          setCapsules((prev) =>
+            prev.map((cap) => (dueToNotify.some((d) => d.id === cap.id) ? { ...cap, notified: true } : cap))
+          );
+        }, [capsules, now, notifPermission]);
+
+        const readyCount = useMemo(
+          () => capsules.filter((cap) => getCapsuleStatus(cap, now) === 'ready').length,
+          [capsules, now]
+        );
+
+        const selectedCapsule = useMemo(
+          () => capsules.find((c) => c.id === selectedCapsuleId) || null,
+          [capsules, selectedCapsuleId]
+        );
+
+        const handleSaveCapsule = (newCapsule) => {
+          setCapsules((prev) => [newCapsule, ...prev]);
+        };
+
+        const handleMarkOpened = (capsuleId) => {
+          setCapsules((prev) =>
+            prev.map((cap) => (cap.id === capsuleId && !cap.openedAt ? { ...cap, openedAt: Date.now() } : cap))
+          );
+        };
+
+        const handleDeleteCapsule = (capsuleId) => {
+          setCapsules((prev) => prev.filter((cap) => cap.id !== capsuleId));
+          if (selectedCapsuleId === capsuleId) {
+            setSelectedCapsuleId(null);
+            setView('shelf');
+          }
+        };
+
+        const handleRequestNotif = async () => {
+          const perm = await requestNotificationPermission();
+          setNotifPermission(perm);
+        };
+
+        const handleOpenCapsule = (capsule) => {
+          setSelectedCapsuleId(capsule.id);
+          setView('open');
+        };
+
+        return (
+          <div className="relative min-h-screen flex flex-col">
+            <BackgroundDecor />
+
+            <Header
+              currentView={view}
+              onNavigate={(nextView) => {
+                setView(nextView);
+                if (nextView !== 'open') setSelectedCapsuleId(null);
+              }}
+              capsuleCount={capsules.length}
+              readyCount={readyCount}
+              theme={theme}
+              onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+              notifPermission={notifPermission}
+              onRequestNotif={handleRequestNotif}
+            />
+
+            <main className="relative z-10 flex-1">
+              {sharedNotice && (
+                <motion.div
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="no-print max-w-3xl mx-auto px-4 pt-4"
+                >
+                  <div className="px-4 py-3 rounded-2xl bg-pinkPastel/45 dark:bg-pinkPastel/20 border border-pinkPastel/70 text-cokelatTua dark:text-krem text-xs sm:text-sm font-medium flex items-center justify-between gap-3">
+                    <span>{sharedNotice}</span>
+                    <button
+                      type="button"
+                      onClick={() => setSharedNotice(null)}
+                      className="underline text-xs opacity-75 hover:opacity-100 shrink-0"
+                    >
+                      Tutup
+                    </button>
+                  </div>
+                </motion.div>
+              )}
+
+              <AnimatePresence mode="wait">
+                {view === 'home' && (
+                  <HomePage
+                    key="home"
+                    capsules={capsules}
+                    readyCount={readyCount}
+                    onStartWrite={() => setView('write')}
+                    onGoShelf={() => setView('shelf')}
+                  />
+                )}
+
+                {view === 'write' && (
+                  <WriteFlow
+                    key="write"
+                    onSaveCapsule={handleSaveCapsule}
+                    onFinishFlow={() => setView('shelf')}
+                  />
+                )}
+
+                {view === 'shelf' && (
+                  <CapsuleShelf
+                    key="shelf"
+                    capsules={capsules}
+                    now={now}
+                    onOpenCapsule={handleOpenCapsule}
+                    onDeleteCapsule={handleDeleteCapsule}
+                    onStartWrite={() => setView('write')}
+                  />
+                )}
+
+                {view === 'open' && selectedCapsule && (
+                  <OpenCapsuleView
+                    key={`open-${selectedCapsule.id}`}
+                    capsule={selectedCapsule}
+                    now={now}
+                    onMarkOpened={handleMarkOpened}
+                    onBack={() => setView('shelf')}
+                  />
+                )}
+              </AnimatePresence>
+            </main>
+
+            <footer className="no-print relative z-10 py-5 text-center text-xs text-cokelatTua/55 dark:text-krem/55">
+              Kapsul Waktu Citra's • Semua surat tersimpan secara lokal di perangkatmu
+            </footer>
+          </div>
+        );
+      }
+
+      const root = ReactDOM.createRoot(document.getElementById('root'));
+      root.render(<App />);
+    </script>
+  </body>
+</html>
